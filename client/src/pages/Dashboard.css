@@ -451,6 +451,111 @@
 }
 
 
+/* POPULAR DESTINATIONS */
+
+.popular-section {
+    max-width: 1320px;
+    margin: 95px auto 0;
+    padding: 0 5%;
+}
+
+.popular-destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.popular-destination-card {
+    position: relative;
+    min-height: 145px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: .25s ease;
+}
+
+.popular-destination-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(33, 70, 56, .08);
+}
+
+.popular-rank {
+    color: #a98739;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.popular-destination-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 12px 0 4px;
+    color: var(--forest);
+}
+
+.popular-destination-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.popular-count {
+    align-self: flex-end;
+    color: var(--forest);
+    background: #f9edc9;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.popular-empty {
+    padding: 40px 25px;
+    text-align: center;
+    background: #eee9dd;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.popular-empty>span {
+    font-size: 35px;
+}
+
+.popular-empty h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: var(--forest);
+    margin: 15px 0 8px;
+}
+
+.popular-empty p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+@media (max-width: 1000px) {
+    .popular-destinations-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .popular-section {
+        padding: 0 20px;
+        margin-top: 70px;
+    }
+    .popular-destinations-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
 /* MY TRIPS */
 
 .my-trips-section {

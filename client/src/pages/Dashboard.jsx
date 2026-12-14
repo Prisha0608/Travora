@@ -51,6 +51,8 @@ const Dashboard = () => {
   const [trips, setTrips] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [popularDestinations, setPopularDestinations] = useState([]);
+const [popularLoading, setPopularLoading] = useState(true);
 
   const firstName = user?.name?.split(" ")[0] || "Explorer";
 
@@ -76,6 +78,21 @@ const Dashboard = () => {
   useEffect(() => {
     loadTrips();
   }, []);
+
+  useEffect(() => {
+  const loadPopularDestinations = async () => {
+    try {
+      const { data } = await api.get("/trips/popular-destinations");
+      setPopularDestinations(data.destinations || []);
+    } catch (error) {
+      console.error("Could not load popular destinations:", error);
+    } finally {
+      setPopularLoading(false);
+    }
+  };
+
+  loadPopularDestinations();
+}, []);
 
   // Delete a trip
   const handleDelete = async (id) => {
@@ -190,6 +207,55 @@ const Dashboard = () => {
             </div>
           </div>
         </section>
+
+        {/* POPULAR DESTINATIONS */}
+<section className="popular-section">
+  <div className="section-heading-row">
+    <div>
+      <span className="section-eyebrow">
+        YOUR TRAVEL TRENDS
+      </span>
+
+      <h2>
+        Your popular <span>destinations.</span>
+      </h2>
+
+      <p>The places that keep finding their way into your plans.</p>
+    </div>
+  </div>
+
+  {popularLoading ? (
+    <Spinner text="Finding your popular destinations..." />
+  ) : popularDestinations.length > 0 ? (
+    <div className="popular-destinations-grid">
+      {popularDestinations.map((destination, index) => (
+        <div
+          className="popular-destination-card"
+          key={`${destination.name}-${destination.country}-${index}`}
+        >
+          <span className="popular-rank">
+            #{index + 1}
+          </span>
+
+          <div>
+            <h3>{destination.name}</h3>
+            <p>{destination.country || "Country not specified"}</p>
+          </div>
+
+          <span className="popular-count">
+            {destination.count} {destination.count === 1 ? "visit" : "visits"}
+          </span>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <div className="popular-empty">
+      <span>✈</span>
+      <h3>Your travel favourites will appear here.</h3>
+      <p>Add destinations to your trips and discover which places you visit most.</p>
+    </div>
+  )}
+</section>
 
         {/* DESTINATION INSPIRATION */}
         <section className="inspiration-section" id="inspiration">
